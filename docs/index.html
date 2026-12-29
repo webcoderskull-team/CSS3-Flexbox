@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS Flexbox Reference — Visual Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --paper: #FFFFFF;
+  --ink: #111827;
+  --ink2: #1F2937;
+  --mute: #4B5563;
+  --hair: #D1D5DB;
+  --accent: #2563EB;
+  --accent-text: #1E40AF;
+  --accent-soft: #EFF6FF;
+  --accent-2: #0D9488;
+  --accent-2-text: #115E59;
+  --accent-2-soft: #F0FDFA;
+  --code-bg: #F3F4F6;
+  --pad-x: clamp(24px, 8vw, 112px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 64px var(--pad-x) 88px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* Typography */
+h1, h2, h3 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  color: var(--ink);
+  margin: 0;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+
+h1 {
+  font-size: clamp(38px, 5vw, 56px);
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0 0 14px;
+  color: var(--ink2);
+  max-width: 68ch;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+code, pre {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+code {
+  font-size: 0.9em;
+  background: var(--code-bg);
+  color: var(--ink);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+pre {
+  margin: 12px 0 0;
+  padding: 14px 16px;
+  background: var(--code-bg);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-x: auto;
+  border-left: 3px solid var(--accent);
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Layout & Sections */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px;
+  align-items: end;
+  padding-bottom: 36px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.deck {
+  margin-top: 16px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink2);
+  max-width: 62ch;
+}
+
+.hero-stat {
+  text-align: right;
+  line-height: 1;
+}
+
+.hero-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(52px, 6vw, 72px);
+  font-weight: 700;
+  color: var(--accent-text);
+  letter-spacing: -0.03em;
+}
+
+.hero-label {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+.sec-s {
+  margin-top: 64px;
+}
+
+.sec-head {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hair);
+  margin-bottom: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.sec-desc {
+  font-size: 15px;
+  color: var(--mute);
+  margin: 0;
+}
+
+/* Quick Reference Table */
+.table-wrap {
+  overflow-x: auto;
+  width: 100%;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--ink);
+}
+
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  color: var(--ink2);
+}
+
+td code {
+  white-space: nowrap;
+  font-size: 12.5px;
+}
+
+td.scope-container {
+  color: var(--accent-text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+td.scope-item {
+  color: var(--accent-2-text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Property Sections (open canvas, hairlines only) */
+.prop-block {
+  padding: 36px 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.prop-block:first-of-type {
+  padding-top: 8px;
+}
+
+.prop-block:last-of-type {
+  border-bottom: none;
+  padding-bottom: 8px;
+}
+
+.prop-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+
+.prop-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.prop-default {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+.prop-default strong {
+  color: var(--ink);
+}
+
+.prop-summary {
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+/* Visual Demo Grid (open canvas, separated by hairlines) */
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 28px 24px;
+  margin-top: 20px;
+}
+
+.demo-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hair);
+}
+
+.demo-code {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.badge-default {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.demo-note {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--mute);
+  margin: 0;
+}
+
+/* Live CSS Flexbox Stage */
+.fx {
+  display: flex;
+  background: var(--accent-soft);
+  border: 1px dashed var(--accent);
+  padding: 6px;
+  gap: 6px;
+  min-height: 76px;
+}
+
+.fx-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 10px;
+  min-width: 34px;
+  min-height: 34px;
+}
+
+.fx-item.target {
+  background: var(--accent-2-text);
+}
+
+.fx-item.alt {
+  background: #1E40AF;
+}
+
+.fx-item.sm {
+  font-size: 12px;
+  padding: 6px 8px;
+}
+
+.fx-item.tall {
+  min-height: 58px;
+}
+
+.fx-item.short {
+  min-height: 28px;
+  padding: 4px 8px;
+}
+
+.fx-item.lg-text {
+  font-size: 18px;
+  padding: 10px 10px 4px;
+}
+
+.fx-tall {
+  height: 148px;
+}
+
+.fx-wrap-box {
+  height: 164px;
+  flex-wrap: wrap;
+}
+
+.fx-wrap-box .fx-item {
+  width: 31%;
+  min-height: 36px;
+}
+
+.fx-wrap-box .fx-item.tall-box {
+  min-height: 56px;
+}
+
+.fx-dir {
+  min-height: 136px;
+}
+
+.fx-dir .fx-item {
+  padding: 5px 10px;
+  min-height: 28px;
+  font-size: 12px;
+}
+
+.fx-wrap-demo .fx-item {
+  flex: 0 0 28%;
+  min-height: 32px;
+  padding: 6px;
+  font-size: 12px;
+}
+
+.fx-justify .fx-item {
+  min-width: 52px;
+  min-height: 44px;
+}
+
+.fx-order .fx-item {
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  padding: 8px 6px;
+}
+
+.fx-order .fx-item span {
+  font-weight: 400;
+  font-size: 12px;
+  opacity: 0.92;
+}
+
+.fx-basis .fx-item {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+  font-size: 12px;
+}
+
+/* Pull quote / Axis takeaway band */
+.axis-band {
+  margin: 48px calc(-1 * var(--pad-x)) 0;
+  padding: 36px var(--pad-x);
+  background: var(--accent-soft);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+.axis-band-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px 40px;
+}
+
+.axis-band h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.axis-band p {
+  font-size: 14.5px;
+  color: var(--ink2);
+}
+
+/* Responsive */
+@media screen and (max-width: 720px) {
+  body {
+    padding: 40px 20px 64px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .hero-stat {
+    text-align: left;
+  }
+  .prop-header {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .demo-grid {
+    grid-template-columns: 1fr;
+  }
+  .axis-band {
+    margin-inline: -20px;
+    padding-inline: 20px;
+  }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+  .demo-grid, .demo-item, .fx, .axis-band-inner { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+
+  <header class="hero">
+    <div>
+      <h1>CSS Flexbox Visual Reference</h1>
+      <p class="deck">Six container properties control axis direction, wrapping, and spacing; five item properties control ordering, sizing, and per-item alignment. Every example below renders live using native CSS Flexbox.</p>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-num">11</div>
+      <div class="hero-label">Flexbox properties</div>
+    </div>
+  </header>
+
+  <section class="sec-s">
+    <div class="sec-head">
+      <h2>All Flexbox properties at a glance</h2>
+      <p class="sec-desc">Container properties govern layout axes; item properties override individual children.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Applies to</th>
+            <th>Default</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>flex-direction</code></td>
+            <td class="scope-container">Container</td>
+            <td><code>row</code></td>
+            <td>Orders flex items along the main or cross axis</td>
+          </tr>
+          <tr>
+            <td><code>flex-wrap</code></td>
+            <td class="scope-container">Container</td>
+            <td><code>nowrap</code></td>
+            <td>Keeps items on one line or wraps across multiple lines</td>
+          </tr>
+          <tr>
+            <td><code>flex-flow</code></td>
+            <td class="scope-container">Container</td>
+            <td><code>—</code></td>
+            <td>Shorthand for <code>flex-direction</code> and <code>flex-wrap</code></td>
+          </tr>
+          <tr>
+            <td><code>justify-content</code></td>
+            <td class="scope-container">Container</td>
+            <td><code>flex-start</code></td>
+            <td>Aligns items along the main axis</td>
+          </tr>
+          <tr>
+            <td><code>align-items</code></td>
+            <td class="scope-container">Container</td>
+            <td><code>stretch</code></td>
+            <td>Aligns items along the cross axis within a single line</td>
+          </tr>
+          <tr>
+            <td><code>align-content</code></td>
+            <td class="scope-container">Container</td>
+            <td><code>stretch</code></td>
+            <td>Aligns lines along the cross axis in wrapped multi-line containers</td>
+          </tr>
+          <tr>
+            <td><code>order</code></td>
+            <td class="scope-item">Item</td>
+            <td><code>0</code></td>
+            <td>Reorders an item relative to its siblings</td>
+          </tr>
+          <tr>
+            <td><code>flex-grow</code></td>
+            <td class="scope-item">Item</td>
+            <td><code>0</code></td>
+            <td>Sets how much an item grows when extra space exists</td>
+          </tr>
+          <tr>
+            <td><code>flex-shrink</code></td>
+            <td class="scope-item">Item</td>
+            <td><code>1</code></td>
+            <td>Sets how much an item shrinks when space is tight</td>
+          </tr>
+          <tr>
+            <td><code>flex-basis</code></td>
+            <td class="scope-item">Item</td>
+            <td><code>auto</code></td>
+            <td>Defines the initial size of a flex item</td>
+          </tr>
+          <tr>
+            <td><code>align-self</code></td>
+            <td class="scope-item">Item</td>
+            <td><code>auto</code></td>
+            <td>Overrides <code>align-items</code> for a single item</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="axis-band">
+    <div class="axis-band-inner">
+      <div>
+        <h3>Main axis vs. cross axis</h3>
+        <p>By default (<code>flex-direction: row</code>), the <strong>main axis</strong> runs horizontally left-to-right and the <strong>cross axis</strong> runs vertically top-to-bottom. Switching to <code>column</code> flips both axes.</p>
+      </div>
+      <div>
+        <h3>Single line vs. multi-line</h3>
+        <p><code>align-items</code> positions items inside each line. <code>align-content</code> distributes space <em>between lines</em>, so it only takes effect when <code>flex-wrap: wrap</code> produces two or more lines.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <div class="sec-head">
+      <h2>Container properties shape axes and spacing</h2>
+      <p class="sec-desc">Applied directly to the parent element with <code>display: flex;</code>.</p>
+    </div>
+
+    <article class="prop-block">
+      <div class="prop-header">
+        <h3 class="prop-title">align-content</h3>
+        <div class="prop-default">Default: <strong>stretch</strong></div>
+      </div>
+      <p class="prop-summary">Defines how each line is aligned within a flexbox or grid container. Applies only if <code>flex-wrap: wrap</code> is present and there are multiple lines of items.</p>
+      <div class="demo-grid">
+        <div class="demo-item">
+          <div class="demo-code"><span>align-content: stretch;</span><span class="badge-default">default</span></div>
+          <div class="fx fx-wrap-box" style="align-content: stretch;">
+            <div class="fx-item">1</div>
+            <div class="fx-item tall-box">2</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item">4</div>
+            <div class="fx-item">5</div>
+          </div>
+          <p class="demo-note">Each line stretches to distribute remaining cross-axis space equally.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>align-content: flex-start;</span></div>
+          <div class="fx fx-wrap-box" style="align-content: flex-start;">
+            <div class="fx-item">1</div>
+            <div class="fx-item tall-box">2</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item">4</div>
+            <div class="fx-item">5</div>
+          </div>
+          <p class="demo-note">Lines fill only needed space and pack toward the start of the cross axis.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>align-content: flex-end;</span></div>
+          <div class="fx fx-wrap-box" style="align-content: flex-end;">
+            <div class="fx-item">1</div>
+            <div class="fx-item tall-box">2</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item">4</div>
+            <div class="fx-item">5</div>
+          </div>
+          <p class="demo-note">Lines fill only needed space and pack toward the end of the cross axis.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>align-content: center;</span></div>
+          <div class="fx fx-wrap-box" style="align-content: center;">
+            <div class="fx-item">1</div>
+            <div class="fx-item tall-box">2</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item">4</div>
+            <div class="fx-item">5</div>
+          </div>
+          <p class="demo-note">Lines cluster at the center of the container's cross axis.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>align-content: space-between;</span></div>
+          <div class="fx fx-wrap-box" style="align-content: space-between;">
+            <div class="fx-item">1</div>
+            <div class="fx-item tall-box">2</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item">4</div>
+            <div class="fx-item">5</div>
+          </div>
+          <p class="demo-note">Remaining space appears strictly between the lines.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>align-content: space-around;</span></div>
+          <div class="fx fx-wrap-box" style="align-content: space-around;">
+            <div class="fx-item">1</div>
+            <div class="fx-item tall-box">2</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item">4</div>
+            <div class="fx-item">5</div>
+          </div>
+          <p class="demo-note">Remaining space is split around lines: before the first, between, and after the last.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="prop-block">
+      <div class="prop-header">
+        <h3 class="prop-title">align-items</h3>
+        <div class="prop-default">Default: <strong>stretch</strong></div>
+      </div>
+      <p class="prop-summary">Defines how flexbox items are aligned along the cross axis within a single line. By default, the cross axis is vertical.</p>
+      <div class="demo-grid">
+        <div class="demo-item">
+          <div class="demo-code"><span>align-items: flex-start;</span></div>
+          <div class="fx fx-tall" style="align-items: flex-start;">
+            <div class="fx-item">1</div>
+            <div class="fx-item tall">2</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item short">4</div>
+            <div class="fx-item">5</div>
+          </div>
+          <p class="demo-note">Items align at the start of the cross axis (top by default).</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>align-items: flex-end;</span></div>
+          <div class="fx fx-tall" style="align-items: flex-end;">
+            <div class="fx-item">1</div>
+            <div class="fx-item tall">2</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item short">4</div>
+            <div class="fx-item">5</div>
+          </div>
+          <p class="demo-note">Items align at the end of the cross axis (bottom by default).</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>align-items: center;</span></div>
+          <div class="fx fx-tall" style="align-items: center;">
+            <div class="fx-item">1</div>
+            <div class="fx-item tall">2</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item short">4</div>
+            <div class="fx-item">5</div>
+          </div>
+          <p class="demo-note">Items center vertically along the cross axis.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>align-items: baseline;</span></div>
+          <div class="fx fx-tall" style="align-items: baseline;">
+            <div class="fx-item">1</div>
+            <div class="fx-item lg-text">2</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item short">4</div>
+            <div class="fx-item">5</div>
+          </div>
+          <p class="demo-note">Items line up so their text baselines sit on one horizontal line.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>align-items: stretch;</span><span class="badge-default">default</span></div>
+          <div class="fx fx-tall" style="align-items: stretch;">
+            <div class="fx-item">1</div>
+            <div class="fx-item">2</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item">4</div>
+            <div class="fx-item">5</div>
+          </div>
+          <p class="demo-note">Items stretch across the full cross-axis height of the container.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="prop-block">
+      <div class="prop-header">
+        <h3 class="prop-title">flex-direction</h3>
+        <div class="prop-default">Default: <strong>row</strong></div>
+      </div>
+      <p class="prop-summary">Defines how flexbox items are ordered within a flexbox container along the main or cross axis.</p>
+      <div class="demo-grid">
+        <div class="demo-item">
+          <div class="demo-code"><span>flex-direction: row;</span><span class="badge-default">default</span></div>
+          <div class="fx fx-dir" style="flex-direction: row; align-items: flex-start;">
+            <div class="fx-item">1</div>
+            <div class="fx-item">2</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item">4</div>
+          </div>
+          <p class="demo-note">Ordered the same way as text direction, along the main axis.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>flex-direction: row-reverse;</span></div>
+          <div class="fx fx-dir" style="flex-direction: row-reverse; align-items: flex-start;">
+            <div class="fx-item">1</div>
+            <div class="fx-item">2</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item">4</div>
+          </div>
+          <p class="demo-note">Ordered opposite to text direction, along the main axis.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>flex-direction: column;</span></div>
+          <div class="fx fx-dir" style="flex-direction: column;">
+            <div class="fx-item">1</div>
+            <div class="fx-item">2</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item">4</div>
+          </div>
+          <p class="demo-note">Stacked top-to-bottom along the cross axis.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>flex-direction: column-reverse;</span></div>
+          <div class="fx fx-dir" style="flex-direction: column-reverse;">
+            <div class="fx-item">1</div>
+            <div class="fx-item">2</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item">4</div>
+          </div>
+          <p class="demo-note">Stacked bottom-to-top in reverse order.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="prop-block">
+      <div class="prop-header">
+        <h3 class="prop-title">flex-flow</h3>
+        <div class="prop-default">Shorthand: <strong>flex-direction flex-wrap</strong></div>
+      </div>
+      <p class="prop-summary">Shorthand property for setting <code>flex-direction</code> and <code>flex-wrap</code> together in one declaration.</p>
+      <pre><code>.container {
+  display: flex;
+  flex-flow: row wrap;
+}</code></pre>
+    </article>
+
+    <article class="prop-block">
+      <div class="prop-header">
+        <h3 class="prop-title">flex-wrap</h3>
+        <div class="prop-default">Default: <strong>nowrap</strong></div>
+      </div>
+      <p class="prop-summary">Defines whether flexbox items remain on a single line or wrap onto multiple lines when they run out of space.</p>
+      <div class="demo-grid">
+        <div class="demo-item">
+          <div class="demo-code"><span>flex-wrap: nowrap;</span><span class="badge-default">default</span></div>
+          <div class="fx fx-wrap-demo" style="flex-wrap: nowrap; overflow: hidden;">
+            <div class="fx-item">1</div>
+            <div class="fx-item">2</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item">4</div>
+            <div class="fx-item">5</div>
+          </div>
+          <p class="demo-note">Items stay on a single line and overflow the container if needed.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>flex-wrap: wrap;</span></div>
+          <div class="fx fx-wrap-demo" style="flex-wrap: wrap;">
+            <div class="fx-item">1</div>
+            <div class="fx-item">2</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item">4</div>
+            <div class="fx-item">5</div>
+            <div class="fx-item">6</div>
+          </div>
+          <p class="demo-note">Items flow onto multiple lines as needed.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>flex-wrap: wrap-reverse;</span></div>
+          <div class="fx fx-wrap-demo" style="flex-wrap: wrap-reverse;">
+            <div class="fx-item">1</div>
+            <div class="fx-item">2</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item">4</div>
+            <div class="fx-item">5</div>
+            <div class="fx-item">6</div>
+          </div>
+          <p class="demo-note">Items wrap onto multiple lines, placing each new line before the previous one.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="prop-block">
+      <div class="prop-header">
+        <h3 class="prop-title">justify-content</h3>
+        <div class="prop-default">Default: <strong>flex-start</strong></div>
+      </div>
+      <p class="prop-summary">Defines how flexbox or grid items are aligned along the main axis within the container.</p>
+      <div class="demo-grid">
+        <div class="demo-item">
+          <div class="demo-code"><span>justify-content: flex-start;</span><span class="badge-default">default</span></div>
+          <div class="fx fx-justify" style="justify-content: flex-start;">
+            <div class="fx-item">1</div>
+            <div class="fx-item">2</div>
+            <div class="fx-item">3</div>
+          </div>
+          <p class="demo-note">Items are pushed toward the start of the main axis.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>justify-content: flex-end;</span></div>
+          <div class="fx fx-justify" style="justify-content: flex-end;">
+            <div class="fx-item">1</div>
+            <div class="fx-item">2</div>
+            <div class="fx-item">3</div>
+          </div>
+          <p class="demo-note">Items are pushed toward the end of the main axis.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>justify-content: center;</span></div>
+          <div class="fx fx-justify" style="justify-content: center;">
+            <div class="fx-item">1</div>
+            <div class="fx-item">2</div>
+            <div class="fx-item">3</div>
+          </div>
+          <p class="demo-note">Items are centered along the main axis.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>justify-content: space-between;</span></div>
+          <div class="fx fx-justify" style="justify-content: space-between;">
+            <div class="fx-item">1</div>
+            <div class="fx-item">2</div>
+            <div class="fx-item">3</div>
+          </div>
+          <p class="demo-note">Remaining space is distributed evenly between items.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>justify-content: space-around;</span></div>
+          <div class="fx fx-justify" style="justify-content: space-around;">
+            <div class="fx-item">1</div>
+            <div class="fx-item">2</div>
+            <div class="fx-item">3</div>
+          </div>
+          <p class="demo-note">Remaining space surrounds items, including before the first and after the last.</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="sec-s">
+    <div class="sec-head">
+      <h2>Item properties override order, size, and alignment</h2>
+      <p class="sec-desc">Applied directly to individual flex children. Target items are shown in teal.</p>
+    </div>
+
+    <article class="prop-block">
+      <div class="prop-header">
+        <h3 class="prop-title">align-self</h3>
+        <div class="prop-default">Default: <strong>auto</strong></div>
+      </div>
+      <p class="prop-summary">Works like <code>align-items</code>, but applies only to a single flexbox item instead of all siblings in the line.</p>
+      <div class="demo-grid">
+        <div class="demo-item">
+          <div class="demo-code"><span>align-self: auto;</span><span class="badge-default">default</span></div>
+          <div class="fx fx-tall" style="align-items: center;">
+            <div class="fx-item">1</div>
+            <div class="fx-item target" style="align-self: auto;">Target</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item">4</div>
+          </div>
+          <p class="demo-note">Target inherits the container's <code>align-items</code> value.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>align-self: flex-start;</span></div>
+          <div class="fx fx-tall" style="align-items: center;">
+            <div class="fx-item">1</div>
+            <div class="fx-item target" style="align-self: flex-start;">Target</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item">4</div>
+          </div>
+          <p class="demo-note">Only Target moves to the start of the cross axis.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>align-self: flex-end;</span></div>
+          <div class="fx fx-tall" style="align-items: center;">
+            <div class="fx-item">1</div>
+            <div class="fx-item target" style="align-self: flex-end;">Target</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item">4</div>
+          </div>
+          <p class="demo-note">Only Target moves to the end of the cross axis.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>align-self: center;</span></div>
+          <div class="fx fx-tall" style="align-items: flex-start;">
+            <div class="fx-item">1</div>
+            <div class="fx-item target" style="align-self: center;">Target</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item">4</div>
+          </div>
+          <p class="demo-note">Only Target centers along the cross axis.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>align-self: baseline;</span></div>
+          <div class="fx fx-tall" style="align-items: center;">
+            <div class="fx-item">1</div>
+            <div class="fx-item target lg-text" style="align-self: baseline;">Target</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item">4</div>
+          </div>
+          <p class="demo-note">Target aligns along the text baseline.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>align-self: stretch;</span></div>
+          <div class="fx fx-tall" style="align-items: center;">
+            <div class="fx-item">1</div>
+            <div class="fx-item target" style="align-self: stretch;">Target</div>
+            <div class="fx-item">3</div>
+            <div class="fx-item">4</div>
+          </div>
+          <p class="demo-note">Only Target stretches across the entire cross axis.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="prop-block">
+      <div class="prop-header">
+        <h3 class="prop-title">flex-basis</h3>
+        <div class="prop-default">Default: <strong>auto</strong></div>
+      </div>
+      <p class="prop-summary">Defines the initial size of a flexbox item before remaining space is distributed. Supports pixel, <code>em</code>, or <code>rem</code> values; content wraps to avoid overflow.</p>
+      <div class="demo-grid">
+        <div class="demo-item">
+          <div class="demo-code"><span>flex-basis: auto;</span><span class="badge-default">default</span></div>
+          <div class="fx fx-basis">
+            <div class="fx-item target" style="flex-basis: auto;">Flexbox item</div>
+          </div>
+          <p class="demo-note">Sized automatically from its content or explicit width/height.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>flex-basis: 80px;</span></div>
+          <div class="fx fx-basis">
+            <div class="fx-item target" style="flex-basis: 80px;">Flexbox item</div>
+          </div>
+          <p class="demo-note">Fixed initial size of <code>80px</code>; text wraps inside to avoid overflow.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="prop-block">
+      <div class="prop-header">
+        <h3 class="prop-title">flex-grow</h3>
+        <div class="prop-default">Default: <strong>0</strong></div>
+      </div>
+      <p class="prop-summary">Defines how much a flexbox item should grow relative to its siblings when extra space is available in the container.</p>
+      <div class="demo-grid">
+        <div class="demo-item">
+          <div class="demo-code"><span>flex-grow: 0;</span><span class="badge-default">default</span></div>
+          <div class="fx">
+            <div class="fx-item target" style="flex-grow: 0;">Target</div>
+            <div class="fx-item">Item</div>
+            <div class="fx-item">Item</div>
+          </div>
+          <p class="demo-note">Uses only the space it needs and does not grow into extra space.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>flex-grow: 1;</span></div>
+          <div class="fx">
+            <div class="fx-item target" style="flex-grow: 1;">Target</div>
+            <div class="fx-item">Item</div>
+            <div class="fx-item">Item</div>
+          </div>
+          <p class="demo-note">Fills the remaining space when no sibling has a <code>flex-grow</code> value.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>flex-grow: 1 / 2 / 0;</span></div>
+          <div class="fx">
+            <div class="fx-item target" style="flex-grow: 1;">1</div>
+            <div class="fx-item alt" style="flex-grow: 2;">2</div>
+            <div class="fx-item" style="flex-grow: 0;">0</div>
+          </div>
+          <p class="demo-note">Remaining space splits in thirds: 1/3 to item 1, 2/3 to item 2, none to item 0.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="prop-block">
+      <div class="prop-header">
+        <h3 class="prop-title">flex-shrink</h3>
+        <div class="prop-default">Default: <strong>1</strong></div>
+      </div>
+      <p class="prop-summary">Defines how much a flexbox item should shrink relative to its siblings when there is not enough space along the main axis.</p>
+      <div class="demo-grid">
+        <div class="demo-item">
+          <div class="demo-code"><span>flex-shrink: 1;</span><span class="badge-default">default</span></div>
+          <div class="fx">
+            <div class="fx-item target sm" style="flex-shrink: 1; flex-basis: 200px;">Target shrinks</div>
+            <div class="fx-item sm" style="flex-basis: 120px;">Foo bar</div>
+            <div class="fx-item sm" style="flex-basis: 120px;">Lorem</div>
+          </div>
+          <p class="demo-note">Shrinks by a factor of 1 and wraps content when space is constrained.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>flex-shrink: 0;</span></div>
+          <div class="fx" style="overflow: hidden;">
+            <div class="fx-item target sm" style="flex-shrink: 0; white-space: nowrap;">Does not shrink</div>
+            <div class="fx-item sm">Foo bar</div>
+            <div class="fx-item sm">Lorem</div>
+          </div>
+          <p class="demo-note">Keeps its needed width while siblings shrink; may overflow if too wide.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>flex-shrink: 3 vs. 1;</span></div>
+          <div class="fx">
+            <div class="fx-item target sm" style="flex: 0 0 42%;">100% req</div>
+            <div class="fx-item alt sm" style="flex: 0 3 42%;">Shrink 3</div>
+            <div class="fx-item sm" style="flex: 0 1 42%;">Shrink 1</div>
+          </div>
+          <p class="demo-note">Three quarters of the deficit is taken from Shrink 3; one quarter from Shrink 1.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="prop-block">
+      <div class="prop-header">
+        <h3 class="prop-title">order</h3>
+        <div class="prop-default">Default: <strong>0</strong></div>
+      </div>
+      <p class="prop-summary">Defines the visual order of a flexbox item relative to its siblings. Negative, zero, and positive integers are all valid.</p>
+      <div class="demo-grid">
+        <div class="demo-item">
+          <div class="demo-code"><span>order: 0;</span><span class="badge-default">default</span></div>
+          <div class="fx fx-order">
+            <div class="fx-item" style="order: 0;">One<span>0</span></div>
+            <div class="fx-item" style="order: 0;">Two<span>0</span></div>
+            <div class="fx-item target" style="order: 0;">Target<span>0</span></div>
+            <div class="fx-item" style="order: 0;">Four<span>0</span></div>
+          </div>
+          <p class="demo-note">Matches the exact order written in HTML.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>order: 1;</span></div>
+          <div class="fx fx-order">
+            <div class="fx-item" style="order: 0;">One<span>0</span></div>
+            <div class="fx-item" style="order: 0;">Two<span>0</span></div>
+            <div class="fx-item target" style="order: 1;">Target<span>1</span></div>
+            <div class="fx-item" style="order: 0;">Four<span>0</span></div>
+          </div>
+          <p class="demo-note">Target moves after siblings with <code>order: 0</code>.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>order: -1;</span></div>
+          <div class="fx fx-order">
+            <div class="fx-item" style="order: 0;">One<span>0</span></div>
+            <div class="fx-item" style="order: 0;">Two<span>0</span></div>
+            <div class="fx-item target" style="order: -1;">Target<span>-1</span></div>
+            <div class="fx-item" style="order: 0;">Four<span>0</span></div>
+          </div>
+          <p class="demo-note">Negative values place Target ahead of siblings with <code>order: 0</code>.</p>
+        </div>
+        <div class="demo-item">
+          <div class="demo-code"><span>order: 13 / -7 / 9 / 5;</span></div>
+          <div class="fx fx-order">
+            <div class="fx-item" style="order: 13;">One<span>13</span></div>
+            <div class="fx-item" style="order: -7;">Two<span>-7</span></div>
+            <div class="fx-item target" style="order: 9;">Target<span>9</span></div>
+            <div class="fx-item" style="order: 5;">Four<span>5</span></div>
+          </div>
+          <p class="demo-note">Final visual order sorts all siblings from lowest to highest integer.</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+
+</main>
+</body>
+</html>
